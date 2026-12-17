@@ -6,11 +6,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-env:
-  # ruvelo/security-advisories is tagged on GitHub but not on Packagist yet.
-  # CI resolves it from the repository; the published composer.json does not carry this.
-  CORE_REPOSITORY: https://github.com/Ruvelo/security-advisories
-
 jobs:
   quality:
     name: Code style and static analysis
@@ -29,7 +24,6 @@ jobs:
 
       - name: Install dependencies
         run: |
-          composer config repositories.ruvelo-core vcs "$CORE_REPOSITORY"
           composer update --prefer-dist --no-interaction --no-progress
 
       - name: Check
@@ -58,7 +52,6 @@ jobs:
 
       - name: Install dependencies
         run: |
-          composer config repositories.ruvelo-core vcs "$CORE_REPOSITORY"
           composer update --${{ matrix.stability }} --prefer-dist --no-interaction --no-progress
 
       - name: Unit tests
@@ -130,11 +123,10 @@ jobs:
       - name: Create the Shopware project
         run: composer create-project shopware/production shop '${{ matrix.shopware }}' --no-install --no-progress
 
-      - name: Add the core (VCS) and the plugin (path), then install
+      - name: Add the plugin (path), then install
         working-directory: shop
         run: |
           composer config audit.block-insecure false
-          composer config repositories.ruvelo-core vcs "$CORE_REPOSITORY"
           composer config repositories.ruvelo-plugin '{"type":"path","url":"../plugin","options":{"symlink":false}}' --json
           composer require ruvelo/shopware-security-alerts:@dev --no-update
           composer update --prefer-dist --no-progress
