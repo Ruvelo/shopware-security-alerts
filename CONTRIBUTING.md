@@ -12,13 +12,9 @@ Thanks for helping! Bug reports, false positives, docs fixes and features are al
 
 You need PHP 8.2+ and Composer. You do not need a Shopware install or a database: `shopware/core` is a dev dependency (it ships the classes the plugin extends) and the tests use fakes for everything else.
 
-`ruvelo/security-advisories` is tagged on GitHub but not on Packagist yet, so add it as a VCS repository first. Do not commit this line; the published `composer.json` must not carry repositories.
-
 ```bash
 git clone https://github.com/<you>/shopware-security-alerts && cd shopware-security-alerts
-composer config repositories.ruvelo-core vcs https://github.com/Ruvelo/security-advisories
 composer install
-git checkout composer.json     # drop the local repository line again
 composer check
 ```
 
